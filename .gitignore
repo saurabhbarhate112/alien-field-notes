@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+
+# private working notes (account details, local paths)
+docs/reference-study.md
+notes/
+
+# generated output
+out/
+*.mp4
+__pycache__/
+*.pyc
+.venv/
