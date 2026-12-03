@@ -23,7 +23,7 @@ def rec_frame(c, w, h, label="LIVE FROM EARTH", to="TO: PLANET DELULULAND"):
         line(c, corner, INK, 30)
         line(c, corner, WHITE, 14)
     shape(c, oval(112, 118, 26, 26), "#FF3B4E", 12)
-    for string, x, y, align in (("REC", 158, 136, "left"), (label, w - 96, 136, "right"), (to, w / 2, h - 82, "center")):
+    for string, x, y, align in (("REC", 158, 136, "left"), (label, w - 96, 136, "right"), (to, w / 2, 136, "center")):
         f = font("ARLRDBD.TTF", 52)
         width = f.measureText(string)
         left = {"left": x, "center": x - width / 2, "right": x - width}[align]

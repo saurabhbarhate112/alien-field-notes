@@ -19,11 +19,27 @@ ARMS = {
     "point": ((240, -10), (110, 60)),
     "hold": ((-55, 90), (150, 120)),
     "thumb": ((110, -40), (150, 150)),
+    "chin": ((-82, -116), (70, 110)),
+    "fold": ((-176, 92), (96, 150)),
+    "mouth": ((-108, -176), (120, 40)),
+    "reach": ((40, 20), (110, 90)),
+    "out": ((215, 55), (110, 110)),
 }
 POSES = {"stand": ("down", "down"), "phone": ("phone", "phone"), "wave": ("down", "wave"), "up": ("up", "up"),
          "laugh": ("belly", "belly"), "hair": ("down", "hair"), "point": ("down", "point"),
-         "hold": ("hold", "hold"), "thumb": ("down", "thumb")}
-FRONT = {"phone", "belly", "hair", "hold", "thumb"}
+         "hold": ("hold", "hold"), "thumb": ("down", "thumb"), "chin": ("chin", "chin"), "fold": ("fold", "fold"),
+         "mouth": ("down", "mouth"), "reach": ("reach", "reach"), "give": ("down", "out"), "offer": ("out", "out"),
+         "carry": ("reach", "out")}
+FRONT = {"phone", "belly", "hair", "hold", "thumb", "chin", "fold", "mouth", "reach", "out"}
+
+# Per-shot extras, set by human(): outfit, skin tint and how far the face is turned (-1 left .. 1 right).
+STYLE = {}
+TINTS = {"pale": ("#EEF1F5", "#CBD3E0"), "red": ("#F07A6C", "#D4564C"), "purple": ("#B28AD8", "#8E66B8"),
+         "green": ("#B9D98C", "#97BC68")}
+
+
+def skin_of(skin, shade):
+    return TINTS.get(STYLE.get("tint"), (skin, shade))
 
 
 # ---------------------------------------------------------------- face parts
@@ -40,8 +56,15 @@ def eyes(c, expr, spots, look):
             line(c, quad((x - rx * 0.75, y + 8), (x, y - ry * 0.75), (x + rx * 0.75, y + 8)), INK, 22)
         elif expr == "love":
             face.heart(c, x, y, rx * 0.95, "#FF3F73", 15)
-        elif expr == "cry":
+        elif expr in ("cry", "sleep", "kiss"):
             line(c, quad((x - rx * 0.75, y - 10), (x, y + ry * 0.55), (x + rx * 0.75, y - 10)), INK, 22)
+        elif expr == "wince":
+            d = 1 if n == 0 else -1
+            line(c, poly([(x - d * rx * 0.6, y - ry * 0.5), (x + d * rx * 0.4, y), (x - d * rx * 0.6, y + ry * 0.5)], False), INK, 24)
+        elif expr == "angry":
+            googly(c, x, y, rx * 0.92, ry * 0.62, rx * 0.22, (0.5 if n == 0 else -0.5, 0.1))
+            d = 1 if n == 0 else -1
+            line(c, poly([(x - d * rx * 1.15, y - ry * 0.95), (x + d * rx * 0.95, y - ry * 0.3)], False), INK, 34)
         elif expr == "shock":
             googly(c, x, y, rx * 1.18, ry * 1.18, rx * 0.16, look)
         elif expr == "blank":
@@ -64,7 +87,11 @@ def tears(c, spots):
 
 
 def mouth(c, expr, x, y, w, teeth=None):
-    kind = {"neutral": "smile", "happy": "smile", "laugh": "grin", "shock": "gasp", "blank": "flat",
+    if expr == "kiss":
+        for dy, rx, ry in ((-17, 40, 24), (19, 36, 22)):
+            shape(c, oval(x + STYLE.get("turn", 0) * 30, y + dy, rx, ry), "#E8506E", 17)
+        return
+    kind = {"angry": "frown", "sleep": "smile", "wince": "wobble", "neutral": "smile", "happy": "smile", "laugh": "grin", "shock": "gasp", "blank": "flat",
             "love": "grin", "sad": "frown", "sweat": "wobble", "cry": "wail"}[expr]
     if kind == "wail":
         p = smooth([(x - w * 0.5, y + 4), (x, y - w * 0.2), (x + w * 0.5, y + 4), (x + w * 0.34, y + w * 0.5),
@@ -148,7 +175,11 @@ def ground(c, w):
 
 # ---------------------------------------------------------------- KEVIN: giant ears, giant nose, giant shoes
 def kevin(c, pose, expr, look):
-    skin, shade, top = "#F9C9A3", "#E9A981", "#F5B431"
+    skin, shade = skin_of("#F9C9A3", "#E9A981")
+    top = "#F5B431"
+    wear = STYLE.get("wear")
+    top, top_shade = {"wedding": ("#2F3350", "#22253C"), "pajamas": ("#7FC4F0", "#5AA6D8"),
+                      "towel": (skin, shade), "shirt": ("#EEF0FA", "#CDD2E8")}.get(wear, (top, "#D8961F"))
     hair, hair_shade = "#8A5330", "#6B3E22"
     sh = (128, -572)
     ground(c, 280)
@@ -157,12 +188,30 @@ def kevin(c, pose, expr, look):
     noodle(c, (0, -630), (8, -672), (0, -724), 56, skin, 20)  # a very long neck
     hoodie = smooth([(0, -648), (118, -632), (168, -556), (196, -390), (210, -296), (0, -268),
                      (-210, -296), (-196, -390), (-168, -556), (-118, -632)])
-    cel(c, hoodie, top, "#D8961F", (-34, -24), 22)
-    shape(c, poly([(-100, -420), (100, -420), (138, -342), (-138, -342)]), top, 14)
-    for s in (-1, 1):
-        line(c, quad((s * 34, -632), (s * 52, -570), (s * 40, -500)), WHITE, 14)
-        shape(c, rrect(s * 40, -494, 22, 34, 8), WHITE, 11)
+    cel(c, hoodie, top, top_shade, (-34, -24), 22)
+    if wear is None:
+        shape(c, poly([(-100, -420), (100, -420), (138, -342), (-138, -342)]), top, 14)
+        for s in (-1, 1):
+            line(c, quad((s * 34, -632), (s * 52, -570), (s * 40, -500)), WHITE, 14)
+            shape(c, rrect(s * 40, -494, 22, 34, 8), WHITE, 11)
+    elif wear == "wedding":
+        shape(c, poly([(-70, -638), (70, -638), (0, -420)]), WHITE, 14)
+        for s in (-1, 1):
+            shape(c, poly([(0, -604), (s * 70, -638), (s * 72, -570)]), "#E8404D", 15)
+        shape(c, oval(0, -604, 20, 18), "#C42B3C", 13)
+        shape(c, oval(104, -520, 30, 30), "#FF8FB1", 13)
+    elif wear == "pajamas":
+        line(c, poly([(0, -630), (0, -282)], False), INK, 11)
+        for x, y in ((-120, -520), (-70, -420), (90, -500), (130, -380), (-130, -350), (60, -340), (40, -580)):
+            fill(c, oval(x, y, 17, 17), WHITE)
+    elif wear == "towel":
+        towel = smooth([(-200, -420), (0, -398), (200, -420), (216, -292), (0, -266), (-216, -292)])
+        cel(c, towel, "#FF8FA8", "#E46C88", (-26, -18), 20)
+        line(c, poly([(60, -404), (96, -286)], False), WHITE, 22)
+    elif wear == "shirt":
+        shape(c, poly([(-26, -628), (26, -628), (42, -440), (0, -400), (-42, -440)]), "#4E74C2", 14)
 
+    turn = STYLE.get("turn", 0)
     for s in (-1, 1):  # the ears
         cel(c, oval(s * 236, -912, 72, 84), skin, shade, (-12, -14), 22)
         line(c, quad((s * 216, -950), (s * 276, -920), (s * 230, -866)), shade, 18)
@@ -175,9 +224,11 @@ def kevin(c, pose, expr, look):
                   (140, -1062), (66, -1034), (-14, -1072), (-92, -1032), (-146, -1060)])
     cel(c, mop, hair, hair_shade, (-14, -22), 21)
 
+    c.save()  # the face slides across the head when he turns to someone
+    c.translate(turn * 54, 0)
     spots = ((-76, -950, 62, 74), (80, -960, 70, 84))
     eyes(c, expr, spots, look)
-    if expr not in ("love",):
+    if expr not in ("love", "angry", "wince"):
         for s, tilt in ((-1, 14), (1, -26 if expr in ("shock", "love") else -8)):
             y = -1048 if s < 0 else -1062
             line(c, quad((s * 38, y + tilt * (s < 0)), (s * 84, y - 22), (s * 132, y - tilt * (s < 0))), hair_shade, 30)
@@ -190,6 +241,10 @@ def kevin(c, pose, expr, look):
         sweat(c, 214, -1080)
     if expr == "cry":
         tears(c, spots)
+    c.restore()
+    if STYLE.get("band"):
+        line(c, quad((-206, -1046), (0, -1100), (206, -1046)), INK, 74)
+        line(c, quad((-206, -1046), (0, -1100), (206, -1046)), "#F0414B", 46)
     holding(c, pose, arms(c, pose, sh, top, skin, front=True, thick=70, hand=36), skin)
 
 
@@ -205,8 +260,12 @@ def donut(c, x, y, r):
 
 
 def jess(c, pose, expr, look):
-    skin, shade, top = "#BD7B50", "#9E5F39", "#AB8DEB"
+    skin, shade = skin_of("#BD7B50", "#9E5F39")
+    wear = STYLE.get("wear")
+    top, top_shade = {"wedding": ("#FFFFFF", "#DCE0F2"), "blanket": ("#6FB8E8", "#4C97CC"),
+                      "run": ("#4FD0B0", "#34AC8E")}.get(wear, ("#AB8DEB", "#8C6DCC"))
     hair = "#33223A"
+    turn = STYLE.get("turn", 0)
     sh = (112, -508)
     ground(c, 250)
     puffs = ((-190, -1070, 150), (-40, -1150, 175), (130, -1130, 165), (255, -1010, 140), (-285, -930, 128),
@@ -223,15 +282,26 @@ def jess(c, pose, expr, look):
     c.restore()
 
     arms(c, pose, sh, top, skin, front=False, thick=50, hand=34)
-    legs(c, -290, 50, 66, "#3E365C", 38, "#FFD23F", 82, 70)
+    legs(c, -290, 50, 66, "#3E365C", 38, "#FFD23F" if wear != "wedding" else "#FFFFFF", 82, 70)
     jumper = smooth([(0, -566), (106, -550), (156, -470), (178, -330), (170, -256), (0, -236),
                      (-170, -256), (-178, -330), (-156, -470), (-106, -550)])
-    cel(c, jumper, top, "#8C6DCC", (-30, -22), 22)
+    if wear == "wedding":
+        gown = smooth([(0, -566), (106, -550), (156, -430), (240, -150), (0, -96), (-240, -150), (-156, -430), (-106, -550)])
+        cel(c, gown, top, top_shade, (-34, -22), 22)
+        for x, y in ((-90, -320), (60, -250), (-10, -400), (130, -170), (-160, -170)):
+            face.heart(c, x, y, 18, "#FFB3C8", 0)
+    elif wear == "blanket":
+        wrap = smooth([(0, -590), (150, -556), (214, -430), (236, -150), (0, -120), (-236, -150), (-214, -430), (-150, -556)])
+        cel(c, wrap, top, top_shade, (-34, -22), 22)
+        line(c, quad((-150, -540), (20, -420), (60, -140)), INK, 18)
+    else:
+        cel(c, jumper, top, top_shade, (-30, -22), 22)
     cat = smooth([(-72, -420), (-62, -478), (-26, -442), (26, -442), (62, -478), (72, -420), (50, -358), (0, -340), (-50, -358)])
-    shape(c, cat, "#FFF3E0", 14)
-    for s in (-1, 1):
-        fill(c, oval(s * 28, -402, 10, 13), INK)
-    face.mouth(c, 0, -376, 44, "cat", 12)
+    if wear is None:
+        shape(c, cat, "#FFF3E0", 14)
+        for s in (-1, 1):
+            fill(c, oval(s * 28, -402, 10, 13), INK)
+        face.mouth(c, 0, -376, 44, "cat", 12)
 
     head = oval(0, -770, 198, 188)
     cel(c, head, skin, shade, (-28, -32), 23)
@@ -240,7 +310,16 @@ def jess(c, pose, expr, look):
     shape(c, fringe, hair, 20)
     for s in (-1, 1):
         donut(c, s * 220, -702, 56)
+    if wear == "wedding":
+        veil = smooth([(-210, -960), (0, -1040), (210, -960), (300, -640), (230, -620), (150, -900), (0, -940),
+                       (-150, -900), (-230, -620), (-300, -640)])
+        fill(c, veil, "#FFFFFF", 0.8)
+        line(c, veil, INK, 16)
+        for x in (-80, 0, 80):
+            shape(c, oval(x, -990 + abs(x) * 0.25, 30, 30), "#FF8FB1", 13)
 
+    c.save()
+    c.translate(turn * 48, 0)
     spots = ((-96, -790, 66, 70), (96, -790, 66, 70))
     eyes(c, expr, spots, look)
     for s in (-1, 1):  # the glasses
@@ -251,12 +330,19 @@ def jess(c, pose, expr, look):
     line(c, quad((-8, -806), (0, -822), (8, -806)), INK, 28)
     fill(c, oval(0, -716, 20, 15), shade)
     mouth(c, expr, 0, -668, 116, "gap")
+    if STYLE.get("plaster"):
+        for a in (24, -24):
+            shape(c, rrect(4, -716, 92, 28, 10, a), "#F2C9A0", 11)
     if expr in ("love", "happy", "laugh"):
         blush(c, 150, -696)
     if expr == "sweat":
         sweat(c, 204, -934)
     if expr == "cry":
         tears(c, spots)
+    c.restore()
+    if STYLE.get("band"):
+        line(c, quad((-196, -900), (0, -990), (196, -900)), INK, 66)
+        line(c, quad((-196, -900), (0, -990), (196, -900)), "#F0414B", 40)
     holding(c, pose, arms(c, pose, sh, top, skin, front=True, thick=50, hand=34), skin)
 
 
@@ -414,8 +500,14 @@ def bald(c, pose, expr, look):
 CAST = {"kevin": kevin, "jess": jess, "mom": mom, "stranger": stranger, "tall": tall, "bald": bald}
 
 
-def human(c, who="kevin", pose="stand", expr="neutral", look=(0.0, 0.0)):
-    CAST[who](c, pose, expr, look)
+def human(c, who="kevin", pose="stand", expr="neutral", look=(0.0, 0.0), **style):
+    """style: wear=..., tint=..., turn=-1..1, band=True, plaster=True."""
+    STYLE.clear()
+    STYLE.update(style)
+    try:
+        CAST[who](c, pose, expr, look)
+    finally:
+        STYLE.clear()
 
 
 # ---------------------------------------------------------------- the goats

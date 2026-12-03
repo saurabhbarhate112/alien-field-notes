@@ -1,0 +1,35 @@
+name: render
+
+# Draws the silent picture, one job per section. Sound is added on the owner's computer.
+on:
+  workflow_dispatch:
+    inputs:
+      sections:
+        description: 'JSON list of sections to render'
+        default: '["hook","wait","write","wedding","hobby","romance","kiss","truth","end"]'
+
+permissions:
+  contents: read
+
+jobs:
+  picture:
+    runs-on: windows-latest   # the drawings use fonts that ship with Windows
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        section: ${{ fromJSON(inputs.sections) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install skia-python==144.1 numpy imageio-ffmpeg
+      - run: python -m video.render movie ${{ matrix.section }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture-${{ matrix.section }}
+          path: out/video/${{ matrix.section }}.mp4
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error

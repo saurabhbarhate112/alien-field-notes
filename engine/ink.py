@@ -159,15 +159,27 @@ def text(c, string, x, y, font, hex_=INK, align="center", alpha=1.0):
         x -= width / 2
     elif align == "right":
         x -= width
-    c.drawString(string, x, y, font, paint(hex_, alpha))
+    p = paint(hex_, alpha)  # a thin round-joined stroke softens the letters into rounded ones
+    p.setStyle(skia.Paint.kStrokeAndFill_Style)
+    p.setStrokeWidth(font.getSize() * 0.04)
+    p.setStrokeJoin(skia.Paint.kRound_Join)
+    c.drawString(string, x, y, font, p)
     return width
 
 
+# Arial Rounded comes with Office, which render machines do not have. Segoe UI ships with Windows itself.
+SWAP = {"ARLRDBD.TTF": "segoeuib.ttf"}
+_faces = {}
+
+
 def font(file, size):
-    face = skia.Typeface.MakeFromFile(f"C:/Windows/Fonts/{file}")
-    if face is None:
-        raise FileNotFoundError(file)
-    f = skia.Font(face, size)
+    file = SWAP.get(file, file)
+    if file not in _faces:
+        face = skia.Typeface.MakeFromFile(f"C:/Windows/Fonts/{file}")
+        if face is None:
+            raise FileNotFoundError(file)
+        _faces[file] = face
+    f = skia.Font(_faces[file], size)
     f.setEdging(skia.Font.Edging.kAntiAlias)
     f.setSubpixel(True)
     return f
