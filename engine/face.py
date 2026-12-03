@@ -10,7 +10,23 @@ PRESETS = {
     "confused": {"eyes": "side", "mouth": "wobble", "brows": "odd"},
     "proud": {"eyes": "happy", "mouth": "grin", "brows": None},
     "worried": {"eyes": "worried", "mouth": "frown", "brows": "sad"},
+    "deadpan": {"eyes": "smug", "mouth": "flat", "brows": None},
+    "determined": {"eyes": "determined", "mouth": "smirk", "brows": "angry"},
+    "sly": {"eyes": "side", "mouth": "smirk", "brows": "cocky"},
+    "love": {"eyes": "heart", "mouth": "grin", "brows": "up"},
+    "doomed": {"eyes": "x", "mouth": "wobble", "brows": "sad"},
 }
+
+
+def heart(c, x, y, r, hex_, outline=14):
+    p = skia.Path()
+    p.moveTo(x, y + r)
+    p.cubicTo(x - r * 1.6, y - r * 0.05, x - r * 0.8, y - r * 1.25, x, y - r * 0.42)
+    p.cubicTo(x + r * 0.8, y - r * 1.25, x + r * 1.6, y - r * 0.05, x, y + r)
+    p.close()
+    fill(c, p, hex_)
+    if outline:
+        line(c, p, INK, outline)
 
 
 def eye(c, cx, cy, rx, ry, mood, lid, side=1, iris=None, look=(0.0, 0.0), width=LINE, pupil=1.0):
@@ -18,6 +34,14 @@ def eye(c, cx, cy, rx, ry, mood, lid, side=1, iris=None, look=(0.0, 0.0), width=
     if mood == "happy":
         line(c, quad((cx - rx * 0.85, cy + ry * 0.12), (cx, cy - ry * 0.85),
                      (cx + rx * 0.85, cy + ry * 0.12)), INK, width * 1.25)
+        return
+    if mood == "heart":
+        heart(c, cx, cy, rx * 0.92, "#FF3F73")
+        fill(c, oval(cx - rx * 0.4, cy - ry * 0.38, rx * 0.16, ry * 0.12, -30), WHITE)
+        return
+    if mood == "x":
+        for dx in (-1, 1):
+            line(c, poly([(cx - rx * 0.6 * dx, cy - ry * 0.5), (cx + rx * 0.6 * dx, cy + ry * 0.5)], False), INK, width * 1.2)
         return
     k = 1.12 if mood == "wide" else 1.0
     rx, ry = rx * k, ry * k
@@ -65,6 +89,7 @@ def brows(c, cx_l, cx_r, y, w, kind, width=LINE):
         "up": ((-24, -52, -28), (-28, -52, -24)),
         "odd": ((-40, -56, -26), (6, 0, 14)),
         "sad": ((8, -16, -36), (-36, -16, 8)),
+        "angry": ((-36, -26, 4), (4, -26, -36)),
     }[kind]
     for cx, (a, m, b) in zip((cx_l, cx_r), shapes):
         line(c, quad((cx - w / 2, y + a), (cx, y + m), (cx + w / 2, y + b)), INK, width * 0.9)
@@ -97,6 +122,8 @@ def mouth(c, cx, cy, w, kind, width=LINE):
         p = cubic((cx - w / 2, cy), (cx - w * 0.28, cy - h * 0.5), (cx - w * 0.14, cy + h * 0.45), (cx + w * 0.06, cy))
         p.cubicTo(cx + w * 0.2, cy - h * 0.35, cx + w * 0.36, cy - h * 0.1, cx + w / 2, cy + h * 0.18)
         line(c, p, INK, width * 0.8)
+    elif kind == "flat":
+        line(c, quad((cx - w * 0.36, cy + h * 0.1), (cx, cy + h * 0.02), (cx + w * 0.36, cy + h * 0.1)), INK, width * 0.85)
     elif kind == "frown":
         line(c, quad((cx - w * 0.4, cy + h * 0.35), (cx, cy - h * 0.4), (cx + w * 0.4, cy + h * 0.35)), INK, width * 0.85)
     elif kind == "cat":

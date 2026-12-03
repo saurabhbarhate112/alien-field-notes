@@ -1,0 +1,44 @@
+{
+ "earth": {
+  "title": "File:The Earth seen from Apollo 17.jpg",
+  "author": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+  "licence": "Public domain",
+  "licence_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+ },
+ "vacuum": {
+  "title": "File:Hoover (4443884843).jpg",
+  "author": "Martin Cathrae from Charlottetown, PE, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoover_(4443884843).jpg"
+ },
+ "bouquet": {
+  "title": "File:Rose and carnation flower bouquet 01.jpg",
+  "author": "Suyash Dwivedi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rose_and_carnation_flower_bouquet_01.jpg"
+ },
+ "pizza": {
+  "title": "File:Margherita Originale.JPG",
+  "author": "Mario56",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
+ },
+ "mints": {
+  "title": "File:Starlight Mints (4050728534).jpg",
+  "author": "Steve Snodgrass from Shreveport, USA",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Starlight_Mints_(4050728534).jpg"
+ },
+ "alarm": {
+  "title": "File:Grinnell Fire Alarm Pull Station.jpg",
+  "author": "Jstark7",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Grinnell_Fire_Alarm_Pull_Station.jpg"
+ }
+}

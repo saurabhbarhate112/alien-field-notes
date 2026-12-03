@@ -1,0 +1,39 @@
+# Every Weird Thing Humans Do When They Like Someone: narration only
+
+This is the exact text that would be voiced.
+
+## Opening
+
+This man has been smiling at his toast for eleven minutes, and he hasn't taken one bite. Hello, everyone back home on planet Delululand. It's me, Zorp, the one you sent to Earth to study humans. This one is called Kevin. Last week a woman named Jess smiled at him, and he hasn't been normal since. The truth is terrible. Kevin likes her. So today, I'll show you the weird things humans do when they like someone. Please watch closely, because if this ever reaches Delululand, we're all in trouble. I'll be keeping an eye on his brain, which is now at one hundred percent.
+
+## 1. Waiting for a reply
+
+It all started on Monday night, when Kevin sent Jess a very small message. It said, 'Hey, how was your day?' Then he put the phone on the table and promised not to look at it. He lasted four seconds. He checked it while he was cooking. He checked it while he was brushing his teeth. He even took it into the shower, inside a plastic bag. Two long hours later, the phone made a sound. Kevin ran across the room, and his whole face lit up. It was his mother. I have never seen anyone so angry at their own mother. Everyone at home, I really don't understand this. I checked her records. She gave birth to him and fed him for eighteen years. Then she asked about dinner. He didn't even answer her. Strange!
+
+## 2. Writing one answer
+
+Just before midnight, Jess answered, 'It was good, how was yours?' This should be easy, because Kevin had a day, and he was there for the whole thing. Instead, he sat up in bed, held the phone with both hands, and started thinking very hard. I have never seen him think this hard. First he wrote 'Good,' but then she might think he didn't care. So he wrote about his whole day, lunch and all, but then she might think he cared too much. He spent forty minutes on one answer. It had to look like he spent no time at all. And this is what he finally sent: 'Pretty good, haha.' I've read their conversation twice, and nothing funny happened anywhere. As far as I can tell, humans say 'haha' when they're very frightened. Then he threw the phone across the bed, as if it might explode, and hid under the blanket.
+
+## 3. Planning the wedding
+
+On Wednesday, Jess walked past his desk and said, 'Hi, Kevin.' That was all. I was behind a plant, and I wrote it down. Two words, and one of them was his own name. But before she reached the end of the hall, Kevin had planned the rest of their lives. First came dinner with candles, then a dance in the rain with her head on his shoulder. Then they kissed, and nobody caught a cold. At the wedding she cried, he cried, and even the cake cried. That night, he carried her into a room full of candles and flowers, like a movie hero. She looked deep into his eyes, and they both fell asleep in their shoes, because weddings are tiring. Then came a girl with his ears, a boy with her hair, and a round dog called Pancake. All of this took nine seconds. He was still at his desk, crying, holding a stapler like a baby.
+
+## 4. Loving what they love
+
+On Friday, Kevin saw running shoes under Jess's desk. So he said, 'Oh, you run? I love running!' This man once drove his car to his own mailbox. Jess smiled and said, 'Me too! Let's go on Saturday.' Kevin smiled back, while something inside him died. On Saturday, he arrived in new shoes with the price still on them. He stretched the way people stretch on television. After one minute of running, he was breathing like an old vacuum cleaner. After two minutes, he stopped to look at a tree. He looked at it for a very long time. I had no idea he loved trees so much. He was holding it with both arms. Then Jess came back, with her face bright red, and sat down next to him. 'Are you all right?' she asked. 'Great,' he said. 'Me too,' she said. 'So great.' And they sat under that tree for an hour, being great.
+
+## 5. Being romantic
+
+A week later, Kevin decided it was time to be romantic, so he invited Jess to dinner at his home. First, he paid real money for twelve plants that had been cut off at the legs. Then he gave her the bodies. I thought she would call the police. Instead, she smelled them and smiled. Next, he turned off all the lights and started small fires on the table. At first I thought he hadn't paid for electricity. But no, he did it on purpose, so that she couldn't see the food. That was a good idea, because he had cooked it himself. He followed a video where dinner took ten minutes. In real life it took three hours, and the chicken came out black. So he threw it in the trash, ordered a pizza, and put it on his nicest plates. 'I made it myself,' he said. Then the doorbell rang. It was the pizza man. 'Sorry,' he said, 'you forgot your garlic dip.' Jess took the dip, said thank you, and told Kevin he was an amazing cook. I'm worried about her.
+
+## 6. The first kiss
+
+At the end of the night, Kevin walked Jess to the door. And then something very strange happened. They both stopped talking, and they both started looking at each other's mouths. Kevin turned away and breathed into his hand to smell it. Then he put six mints in his mouth. Now, I should explain what they were trying to do. Humans take their food door, and they press it against another person's food door. I checked this twice. They do it on purpose. Jess closed her eyes. Kevin closed his eyes. Then they both moved forward very slowly, like two people parking a car. He went left, and she went left. He went right, and she went right. Their noses crashed, their glasses got stuck together, and a mint flew out and hit her in the eye. I thought one of them had stopped breathing, and the other one was trying to help. So I jumped out of my plant and pulled the fire alarm. Everyone ran into the street in their pajamas. Jess, wrapped in a blanket, said, 'Thank you for dinner.' And Kevin said, 'You too.' He was very upset, and I don't know why. I saved her life.
+
+## The truth
+
+By the next morning, Kevin had decided. After the 'haha', the tree, the pizza and the fire alarm, someone like Jess could never like him. So that evening, I went to find out what Jess was doing. For science. Jess was telling her friend everything. 'I hate running,' she said. 'I only went because of him.' So two people nearly died that day, just to impress each other. 'And I know he didn't make the pizza,' she said. 'The box was under the table.' Then she touched her sore nose, and smiled. Then she typed 'Hi,' deleted it, and typed it again. Her mother called, and she looked at the screen as if the poor woman had ruined her life. She has saved one old message on her phone. It says, 'Pretty good, haha.' She has read it forty times. This is what humans never seem to know. Very often, other people like them more than they think. On Monday, they met by the elevator. Kevin said, 'Hi.' Jess said, 'Hi.' This time he went left, she went right, and it worked. I did not pull the alarm. And in both of their heads, at exactly the same moment, a small round dog called Pancake was born.
+
+## Ending: Zorp catches it
+
+So that's my report. When humans like someone, they hide the one thing they want to say, and they hide it badly. We don't have this problem on Delululand, and as a professional, I can't catch it. Although, just now, a woman held a door open for me, looked at me, and said, 'Nice coat.' And I said, 'You too.' She wasn't wearing a coat. It means nothing. She was just being polite. But she didn't have to say anything, did she? And she chose the word 'nice'. I've written it down several times. If you know what she meant, please tell me in the comments. It's for science. And Mom, if you're watching this, please stop calling. I'm waiting for someone else. Yes. I've eaten.

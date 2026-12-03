@@ -12,3 +12,8 @@ out/
 __pycache__/
 *.pyc
 .venv/
+
+# paid audio, downloaded photos and local settings stay on this computer
+audio/
+local_config.json
+assets/raw/
