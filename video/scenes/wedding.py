@@ -24,11 +24,11 @@ def office_desk(c, x=520, expr="neutral", pose="stand", since=None, **kw):
 def passes(c, b):
     sets.office(c)
     gone = b.said("That")
-    k = min(1.0, b.t / max(0.5, b.dur - 0.2))
     x = 1860 - 960 * min(1.0, b.t / 2.3) - (900 * ease_out(b.since("That") / 1.0) if gone else 0)
-    office_desk(c, 520, "love" if b.said("'Hi,") else "neutral", turn=0.7 if not gone else -0.2)
     bob = abs(math.sin(b.t * 9)) * 18
-    person(c, "jess", x, 910 - bob, 0.46, "wave" if b.said("'Hi,") and not gone else "stand", "happy", turn=-0.6)
+    # she walks past behind his desk, so she is drawn first
+    person(c, "jess", x, 880 - bob, 0.46, "wave" if b.said("'Hi,") and not gone else "stand", "happy", turn=-0.6)
+    office_desk(c, 520, "love" if b.said("'Hi,") else "neutral", turn=0.7 if not gone else -0.2)
     if b.said("'Hi,") and not gone:
         popped(c, min(1500, x + 330), 250, b.since("'Hi,"), things.say, 0, 0, "Hi, Kevin.", -1, 80)
 

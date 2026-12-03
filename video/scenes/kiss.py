@@ -140,9 +140,9 @@ def tilts(c, b):
         kevin_side = 1
     if b.said("right", 1):
         jess_side = 1
-    sets.hallway(c, "kiss", door=True, door_x=330)
-    person(c, "kevin", 720 + kevin_side * 70, 960, 0.62, "fold", "kiss", rot=kevin_side * 16, turn=0.9, **DATE)
-    person(c, "jess", 1200 + jess_side * 70, 960, 0.62, "fold", "kiss", rot=jess_side * 16, turn=-0.9)
+    sets.hallway(c, "kiss", door=True, door_x=250)
+    person(c, "jess", 1370 + jess_side * 60, 960, 0.6, "fold", "kiss", rot=jess_side * 13, turn=-0.9)
+    person(c, "kevin", 600 + kevin_side * 60, 960, 0.6, "fold", "kiss", rot=kevin_side * 13, turn=0.9, **DATE)
 
 
 def noses_crash(c, b):
