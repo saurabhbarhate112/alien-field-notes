@@ -209,7 +209,7 @@ def doorbell(c, b):
     things.plate(c, 1010, 748, 1.1)
     things.pizza(c, 1010, 736, 0.9)
     if rang:
-        popped(c, 960, 190, b.since("doorbell"), things.label, 0, 0, "DING DONG", 112)
+        popped(c, 1030, 170, b.since("doorbell"), things.label, 0, 0, "DING DONG", 96)
 
 
 def pizza_man_figure(c, x, y, s):

@@ -83,7 +83,7 @@ def hamster(c, b):
 
 
 def zorp_pointer(c, b):
-    presenter(c, b, "point_viewer" if b.said("explain") else "point_side", "determined",
+    presenter(c, b, "theory" if b.said("explain") else "point_side", "determined",
               b.since("explain") if b.said("explain") else None)
 
 
