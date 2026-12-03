@@ -91,8 +91,32 @@ def kevin_head(c, x, y, s=0.4, expr="neutral", **style):
     line(c, oval(x, y, 330 * s, 330 * s), INK, 11)
 
 
-def meter(c, b, percent, before=None, label="KEVIN'S BRAIN", expr="neutral", **style):
+def meter(c, b, percent, before=None, label="KEVIN'S BRAIN", expr="neutral", who="kevin", **style):
     """The progress screen: white, a face and how much of its brain is left."""
     sets.studio(c)
     things.brain_meter(c, b, percent, before, label, y=700)
-    popped(c, 960, 230, b.t - 0.05, kevin_head, 0, 0, 0.52, expr, **style)
+    if who == "zorp":
+        popped(c, 960, 230, b.t - 0.05, zorp_head, 0, 0, expr)
+    else:
+        popped(c, 960, 230, b.t - 0.05, kevin_head, 0, 0, 0.52, expr, **style)
+
+
+def zorp_head(c, x, y, expr="smug", r=172):
+    c.save()
+    c.clipPath(oval(x, y, r, r), skia.ClipOp.kIntersect, True)
+    fill(c, oval(x, y, r, r), "#EDE6FF")
+    alien(c, x, y + 270, 0.4, "stand", expr, mind="love" if expr == "love" else ("droop" if expr == "worried" else "on"))
+    c.restore()
+    line(c, oval(x, y, r, r), INK, 11)
+
+
+# ------------------------------------------------------------------ people, placed by their heads
+HEAD = {"kevin": 950, "jess": 780, "bald": 600, "tall": 1090, "mom": 735, "stranger": 900}
+
+
+def closeup(c, who, x, y, s, pose="stand", expr="neutral", since=None, **kw):
+    """A person placed by the middle of the face instead of the feet."""
+    person(c, who, x, y + HEAD[who] * s, s, pose, expr, since, **kw)
+
+
+DATE = {"wear": "shirt", "specs": True}  # Kevin's dressed-up look for the date night

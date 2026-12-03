@@ -291,6 +291,29 @@ def specimen(c, b, name, text_, crop=(0.0, 0.0, 1.0, 1.0), w=900, h=640, x=700, 
         photo_credit(c, name)
 
 
+def say(c, x, y, message, tail=-1, size=60, maxw=760):
+    """A speech bubble centred at (x, y): white, ink edge. tail -1 points down-left, 1 down-right."""
+    f = font("segoeuib.ttf", size)
+    rows, row = [], ""
+    for w_ in message.split():
+        trial = f"{row} {w_}".strip()
+        if f.measureText(trial) > maxw and row:
+            rows.append(row)
+            row = w_
+        else:
+            row = trial
+    rows.append(row)
+    width = max(f.measureText(r) for r in rows) + 90
+    height = len(rows) * size * 1.2 + 56
+    tip = poly([(x + tail * width * 0.18, y + height / 2 - 12), (x + tail * width * 0.34, y + height / 2 + 56),
+                (x + tail * width * 0.31, y + height / 2 - 12)])
+    line(c, tip, INK, 18)
+    shape(c, rrect(x, y, width, height, min(60, height / 2)), "#FFFFFF", 9)
+    fill(c, tip, "#FFFFFF")
+    for i, r in enumerate(rows):
+        text(c, r, x, y - height / 2 + 28 + size * 0.86 + i * size * 1.2, f, INK)
+
+
 # ------------------------------------------------------------------ food and gifts
 def flower(c, x, y, r, colour):
     for k in range(6):

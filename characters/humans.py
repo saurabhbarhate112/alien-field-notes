@@ -233,6 +233,13 @@ def kevin(c, pose, expr, look):
             y = -1048 if s < 0 else -1062
             line(c, quad((s * 38, y + tilt * (s < 0)), (s * 84, y - 22), (s * 132, y - tilt * (s < 0))), hair_shade, 30)
     mouth(c, expr, 0, -764, 128, "buck")
+    if STYLE.get("specs"):  # red frames, so they read as glasses and not as part of the eyes
+        line(c, quad((-14, -958), (2, -984), (18, -962)), INK, 30)
+        line(c, quad((-14, -958), (2, -984), (18, -962)), "#E8404D", 13)
+        for s_, (x, y, rx, ry) in zip((-1, 1), spots):
+            frame = rrect(x + s_ * 6, y, rx * 2 + 52, ry * 2 + 34, 44)
+            line(c, frame, INK, 30)
+            line(c, frame, "#E8404D", 13)
     cel(c, oval(0, -862, 58, 66), "#F5A184", "#E07D62", (-12, -14), 20)  # the nose
     fill(c, oval(-20, -884, 14, 18), WHITE, 0.6)
     if expr in ("love", "happy", "laugh"):
@@ -501,7 +508,7 @@ CAST = {"kevin": kevin, "jess": jess, "mom": mom, "stranger": stranger, "tall": 
 
 
 def human(c, who="kevin", pose="stand", expr="neutral", look=(0.0, 0.0), **style):
-    """style: wear=..., tint=..., turn=-1..1, band=True, plaster=True."""
+    """style: wear=..., tint=..., turn=-1..1, band=True, plaster=True, specs=True."""
     STYLE.clear()
     STYLE.update(style)
     try:

@@ -3,9 +3,9 @@
     python tools/mix_audio.py mix                  audio/mix/final.wav (whole film)
     python tools/mix_audio.py preview hook         out/final/preview_hook.mp4 from out/video/hook.mp4
     python tools/mix_audio.py final [video_dir]    out/final/*.mp4 from the nine rendered sections
-    python tools/mix_audio.py ab                   dry and "alien" voice samples, transcribed to compare
 
-Voice: pitched up a little with a light shimmer (alien, still clear), levelled to about -14.5 LUFS in stereo.
+Voice: exactly as recorded (the owner rejected an alien effect). Only its volume is set, and the master
+limiter catches the few peaks that would clip.
 Music: far under the voice, rising a little in the gaps. Effects: placed from video/cues.py.
 """
 import json
@@ -20,19 +20,13 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "tools"))
 from video.board import SECTIONS  # noqa: E402
-from video.cues import SOUNDS, moment, norm, timeline  # noqa: E402
+from video.cues import SOUNDS, moment, timeline  # noqa: E402
 
 AUDIO, MIX, FINAL = ROOT / "audio", ROOT / "audio" / "mix", ROOT / "out" / "final"
 SR = 48000
-VOICE_FX = ("highpass=f=85,"
-            "rubberband=pitch=1.085:tempo=1.0:formant=shifted:pitchq=quality:transients=smooth,"
-            "chorus=0.85:0.9:14|23:0.20|0.16:0.55|0.8:1.6|1.9,"
-            "equalizer=f=3200:t=q:w=1.1:g=2.2,"
-            "acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140:makeup=1.5")
-# the mono voice sits in both ears, which reads about 3 LU louder: -17.5 mono is about -14.5 in the mix
-VOICE_LUFS, MUSIC_UNDER, MUSIC_GAPS = -17.5, -37.0, -29.0
+# the mono voice sits in both ears, which reads about 3 LU louder: -18.5 mono is about -15.5 in the mix
+VOICE_LUFS, MUSIC_UNDER, MUSIC_GAPS = -18.5, -37.0, -29.0
 
 
 def decode(path, filters=None, channels=1):
@@ -77,7 +71,7 @@ def add(bus, x, at, level=1.0):
 def voice_bus(tl, total):
     bus = np.zeros(total)
     for sec in tl["sections"]:
-        x = decode(AUDIO / "voice" / sec["file"], VOICE_FX)
+        x = decode(AUDIO / "voice" / sec["file"])
         lufs, _ = loudness(x)
         x = x * gain(VOICE_LUFS - lufs)
         for line in sec["lines"]:
@@ -294,31 +288,6 @@ def final(folder=None):
         print(name, f"{(FINAL / name).stat().st_size / 1e6:.1f} MB")
 
 
-def ab():
-    """Does the alien effect cost any clarity? Transcribe the same section dry and processed."""
-    import difflib
-
-    from check_voice import transcribe
-    from script.script import SECTIONS as SCRIPT, narration
-
-    tl = timeline()
-    FINAL.mkdir(parents=True, exist_ok=True)
-    for sec in tl["sections"]:
-        if sec["id"] not in ("hook", "kiss"):
-            continue
-        written = [norm(w) for w in narration(next(s for s in SCRIPT if s[0] == sec["id"])).split()]
-        for label, filters in (("dry", None), ("alien", VOICE_FX)):
-            x = decode(AUDIO / "voice" / sec["file"], filters)
-            x = limit(x * gain(VOICE_LUFS - loudness(x)[0]))
-            out = FINAL / f"voice_{label}_{sec['id']}.mp3"
-            wav = FINAL / "tmp.wav"
-            sf.write(wav, x, SR)
-            subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-b:a", "160k", str(out)])
-            wav.unlink()
-            heard = [norm(w) for w in " ".join(w["word"] for w in transcribe(out)).split()]
-            print(f"{sec['id']:6} {label:6} match {difflib.SequenceMatcher(None, written, heard, autojunk=False).ratio():.3f}")
-
-
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else "mix"
     if command == "mix":
@@ -327,7 +296,5 @@ if __name__ == "__main__":
         preview(sys.argv[2])
     elif command == "final":
         final(*sys.argv[2:])
-    elif command == "ab":
-        ab()
     else:
         raise SystemExit(__doc__)
