@@ -14,3 +14,14 @@ stored in this repository.
 - `video/` sound cues and the scenes
 - `tools/` generators and checks
 - `docs/` character bible and script
+
+## Rebuilding the film
+1. `python tools/generate_audio.py voice` and `sfx` (paid, cached, never repeated), then
+   `python tools/check_voice.py`. Needs `.env` and `local_config.json`, which are not in the repository.
+2. `python tools/build_timeline.py` writes `script/timeline.json`, which everything else follows.
+3. `python tools/make_music.py` synthesises the score.
+4. Run the `render` workflow (or `python -m video.render movie`) for the silent picture.
+5. `python tools/mix_audio.py final` adds sound and captions and writes `out/final/`.
+
+To look at a section without rendering it all: `python -m video.render stills <section>`.
+

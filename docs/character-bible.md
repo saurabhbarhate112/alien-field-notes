@@ -65,6 +65,15 @@ the diploma, camcorder or sign.
 - A pose holds for roughly 0.6 to 2.5 seconds.
 - On the white presenter screen he stands in the right third. Punch-ins are hard cuts.
 
+## Screen design
+- The default canvas is pure white. The presenter stands small (about half the frame height) in the right
+  third, with at most one thing on the left.
+- A place is two flat bands of one colour family plus at most one quiet shape with no outline. Only things
+  the characters touch get an outline. Each chapter has its own colour (`video/sets.py`, `PAL`).
+- One idea per frame, at most one piece of lettering. Plain bold capitals, no boxes or stickers.
+- Chapter cards: one flat colour, six small one-tone pictures, fat rounded lettering.
+- The voiceover is used exactly as recorded (no alien effect).
+
 ## Recurring things
 | Thing | Job |
 |---|---|
