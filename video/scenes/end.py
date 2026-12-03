@@ -119,14 +119,11 @@ def eaten(c, b):
 
 
 def end_screen(c, b):
-    """Calm and almost empty, so YouTube's end-screen boxes can sit on the right."""
+    """Zorp and one line on the left; the whole right side stays empty for YouTube's end-screen boxes.
+    Photo credits are on each photo and in the description."""
     sets.studio(c)
-    alien(c, 480, 860, 0.74, "wave" if b.flip(1.2) else "salute", "love", mind="love")
-    popped(c, 1340, 330, b.t - 0.3, words, "FOR SCIENCE.", 0, 0, 120, INK, None, 0)
-    credits = ("Photos from Wikimedia Commons:", "NASA / Apollo 17  •  Martin Cathrae  •  Suyash Dwivedi",
-               "Mario56  •  Steve Snodgrass  •  Jstark7", "Licences in the description.")
-    for i, row in enumerate(credits):
-        words(c, row, 1340, 760 + i * 46, 30, "#8B849A", None, 0)
+    alien(c, 480, 800, 0.66, "wave" if b.flip(1.2) else "salute", "love", mind="love")
+    popped(c, 480, 940, b.t - 0.3, words, "FOR SCIENCE.", 0, 0, 100, INK, None, 0)
 
 
 LINES = {
